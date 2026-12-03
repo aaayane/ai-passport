@@ -28,6 +28,14 @@ run_static_checks() {
         tests/test_ui_pixel_math.c main/ui_pixel_math.c \
         -o "${test_dir}/test_ui_pixel_math"
     "${test_dir}/test_ui_pixel_math"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain \
+        tests/test_deadline_tide.c main/deadline_tide_model.c \
+        -o "${test_dir}/test_deadline_tide"
+    "${test_dir}/test_deadline_tide"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain \
+        tests/test_deadline_tide_protocol.c main/deadline_tide_protocol.c \
+        main/deadline_tide_model.c -o "${test_dir}/test_deadline_tide_protocol"
+    "${test_dir}/test_deadline_tide_protocol"
     python3 tests/test_verify_firmware.py
     rm -rf "${test_dir}"
     echo "Host tests: PASS"

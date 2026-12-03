@@ -8,8 +8,12 @@ idf_component_register(
          "demo_battery.c"
          "demo_radio.c"
          "demo_wifi.c"
-         "demo_ble.c"
          "demo_low_power.c"
+         "demo_deadline_tide.c"
+         "deadline_tide_model.c"
+         "deadline_tide_protocol.c"
+         "deadline_tide_storage.c"
+         "deadline_tide_ble.c"
     INCLUDE_DIRS "."
     REQUIRES bsp bt esp_event esp_hw_support esp_netif esp_timer esp_wifi nvs_flash
 )
